@@ -11,39 +11,39 @@ class TPW_Square_Gateway_Settings {
     }
 
     public function register_settings(): void {
-        register_setting( 'tpw_payment_settings', 'tpw_square_app_id' );
+        register_setting( 'ilungu_club_payment_settings', 'ilungu_club_square_app_id' );
         register_setting(
-            'tpw_payment_settings',
-            'tpw_square_access_token',
+            'ilungu_club_payment_settings',
+            'ilungu_club_square_access_token',
             [
                 'sanitize_callback' => [ $this, 'save_access_token' ],
             ]
         );
-        register_setting( 'tpw_payment_settings', 'tpw_square_location_id' );
-        register_setting( 'tpw_payment_settings', 'tpw_square_sandbox_mode' );
+        register_setting( 'ilungu_club_payment_settings', 'ilungu_club_square_location_id' );
+        register_setting( 'ilungu_club_payment_settings', 'ilungu_club_square_sandbox_mode' );
         register_setting(
-            'tpw_payment_settings',
-            'tpw_label_square',
+            'ilungu_club_payment_settings',
+            'ilungu_club_label_square',
             [
                 'sanitize_callback' => [ $this, 'save_method_label_square' ],
             ]
         );
         register_setting(
-            'tpw_payment_settings',
-            'tpw_surcharge_square_percent',
+            'ilungu_club_payment_settings',
+            'ilungu_club_surcharge_square_percent',
             [
                 'sanitize_callback' => [ $this, 'sanitize_surcharge_value' ],
             ]
         );
         register_setting(
-            'tpw_payment_settings',
-            'tpw_surcharge_square_fixed',
+            'ilungu_club_payment_settings',
+            'ilungu_club_surcharge_square_fixed',
             [
                 'sanitize_callback' => [ $this, 'sanitize_surcharge_value' ],
             ]
         );
         register_setting(
-            'tpw_payment_settings',
+            'ilungu_club_payment_settings',
             TPW_Square_Gateway_Lifecycle::DELETE_DATA_OPTION,
             [
                 'sanitize_callback' => [ 'TPW_Square_Gateway_Lifecycle', 'sanitize_delete_data_on_uninstall' ],
@@ -68,14 +68,14 @@ class TPW_Square_Gateway_Settings {
             return $token;
         }
 
-        return (string) get_option( 'tpw_square_access_token', '' );
+        return (string) get_option( 'ilungu_club_square_access_token', '' );
     }
 
     public function save_method_label_square( $value ): string {
         $label = sanitize_text_field( (string) $value );
 
         global $wpdb;
-        $table = $wpdb->prefix . 'tpw_payment_methods';
+        $table = $wpdb->prefix . 'ilungu_club_payment_methods';
         $wpdb->update( $table, [ 'name' => $label ], [ 'slug' => 'square' ] );
 
         return $label;

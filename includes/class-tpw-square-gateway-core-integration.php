@@ -7,11 +7,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class TPW_Square_Gateway_Core_Integration {
 
     public function register_hooks(): void {
-        add_filter( 'tpw_core/square_gateway_addon_active', [ $this, 'declare_addon_active' ], 100 );
-        add_filter( 'tpw_core/square_settings_route_owner', [ $this, 'claim_square_settings_owner' ], 100 );
-        add_filter( 'tpw_core/square_settings_registration_owner', [ $this, 'claim_square_settings_registration_owner' ], 100 );
-        add_filter( 'tpw_core/square_gateway_legacy_owner', [ $this, 'claim_legacy_owner' ], 100 );
-        add_filter( 'tpw_core/payments_page_config_localized', [ $this, 'enqueue_square_sdk_for_payments_page' ], 20, 2 );
+        add_filter( 'ilungu_club/square_gateway_addon_active', [ $this, 'declare_addon_active' ], 100 );
+        add_filter( 'ilungu_club/square_settings_route_owner', [ $this, 'claim_square_settings_owner' ], 100 );
+        add_filter( 'ilungu_club/square_settings_registration_owner', [ $this, 'claim_square_settings_registration_owner' ], 100 );
+        add_filter( 'ilungu_club/square_gateway_legacy_owner', [ $this, 'claim_legacy_owner' ], 100 );
+        add_filter( 'ilungu_club/payments_page_config_localized', [ $this, 'enqueue_square_sdk_for_payments_page' ], 20, 2 );
     }
 
     public function declare_addon_active( $active ): bool {
@@ -83,7 +83,7 @@ class TPW_Square_Gateway_Core_Integration {
     }
 
     protected function get_square_sdk_url(): string {
-        $is_sandbox = '1' === (string) get_option( 'tpw_square_sandbox_mode' );
+        $is_sandbox = '1' === (string) get_option( 'ilungu_club_square_sandbox_mode' );
 
         return $is_sandbox
             ? 'https://sandbox.web.squarecdn.com/v1/square.js'

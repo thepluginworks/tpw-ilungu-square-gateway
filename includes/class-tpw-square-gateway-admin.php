@@ -21,7 +21,7 @@ class TPW_Square_Gateway_Admin {
     public function register_hooks(): void {
         add_action( 'admin_notices', [ $this, 'maybe_render_core_notice' ] );
         add_action( 'network_admin_notices', [ $this, 'maybe_render_core_notice' ] );
-        add_action( 'tpw_core/square_settings_route', [ $this, 'render_settings_route' ], 10, 1 );
+        add_action( 'ilungu_club/square_settings_route', [ $this, 'render_settings_route' ], 10, 1 );
     }
 
     public static function mark_core_missing_notice(): void {

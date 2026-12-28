@@ -77,7 +77,7 @@ function tpw_square_gateway_http_session( WP_User $user ): array {
 	return [
 		'cookie'  => SECURE_AUTH_COOKIE . '=' . $auth_cookie . '; ' . LOGGED_IN_COOKIE . '=' . $logged_in_cookie,
 		'manager' => $manager,
-		'nonce'   => wp_create_nonce( 'tpw_payment_settings-options' ),
+		'nonce'   => wp_create_nonce( 'ilungu_club_payment_settings-options' ),
 		'token'   => $token,
 	];
 }
@@ -159,7 +159,7 @@ try {
 	$plugin_directory = WP_PLUGIN_DIR . '/tpw-ilungu-square-gateway';
 	tpw_square_gateway_http_assert( realpath( $expected_plugin_path ) === realpath( $plugin_directory ), 'The installed Square Gateway plugin is not this workspace.' );
 	tpw_square_gateway_http_assert( is_plugin_active( 'tpw-ilungu-square-gateway/ilungu-square-gateway.php' ), 'Square Gateway is not active.' );
-	tpw_square_gateway_http_assert( 'addon' === tpw_core_get_square_settings_route_owner(), 'Square Gateway does not own the Club settings route.' );
+	tpw_square_gateway_http_assert( 'addon' === ilungu_club_get_square_settings_route_owner(), 'Square Gateway does not own the Club settings route.' );
 
 	$admin_user    = get_user_by( 'login', $admin_login );
 	$nonadmin_user = get_user_by( 'login', $nonadmin_login );
@@ -169,16 +169,16 @@ try {
 
 	global $wpdb;
 	$credential_options = [
-		'tpw_square_app_id',
-		'tpw_square_access_token',
-		'tpw_square_location_id',
+		'ilungu_club_square_app_id',
+		'ilungu_club_square_access_token',
+		'ilungu_club_square_location_id',
 	];
 	$placeholders       = implode( ',', array_fill( 0, count( $credential_options ), '%s' ) );
 	$query              = $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name IN ({$placeholders})", ...$credential_options );
 
 	tpw_square_gateway_http_assert( [] === $wpdb->get_col( $query ), 'Refusing to test with existing Square credential options.' );
 
-	$surcharge_option   = 'tpw_surcharge_square_percent';
+	$surcharge_option   = 'ilungu_club_surcharge_square_percent';
 	$surcharge_snapshot = tpw_square_gateway_http_snapshot_option( $surcharge_option );
 	$settings_url       = $expected_url . '/wp-admin/admin.php?page=tpw-square-settings';
 	$options_url        = $expected_url . '/wp-admin/options.php';
@@ -198,9 +198,9 @@ try {
 					'method' => 'POST',
 					'body'   => [
 						'action'                       => 'update',
-						'option_page'                  => 'tpw_payment_settings',
+						'option_page'                  => 'ilungu_club_payment_settings',
 						'_wpnonce'                     => $nonce,
-						'tpw_surcharge_square_percent' => '3.256',
+						'ilungu_club_surcharge_square_percent' => '3.256',
 					],
 				]
 			),
@@ -219,9 +219,9 @@ try {
 						'method' => 'POST',
 						'body'   => [
 							'action'                       => 'update',
-							'option_page'                  => 'tpw_payment_settings',
+							'option_page'                  => 'ilungu_club_payment_settings',
 							'_wpnonce'                     => $invalid_nonce,
-							'tpw_surcharge_square_percent' => '3.256',
+							'ilungu_club_surcharge_square_percent' => '3.256',
 						],
 					]
 				),
@@ -230,7 +230,7 @@ try {
 		}
 
 		$canary = 'tpw-square-runtime-canary-' . bin2hex( random_bytes( 16 ) );
-		update_option( 'tpw_square_access_token', $canary );
+		update_option( 'ilungu_club_square_access_token', $canary );
 
 		$canary_result = tpw_square_gateway_http_response_contains_canary( $settings_url, $admin_session['cookie'], $canary );
 		tpw_square_gateway_http_assert( 200 === $canary_result['status'], 'Credential non-disclosure request did not reach the Square settings route.' );

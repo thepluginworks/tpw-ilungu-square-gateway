@@ -3,7 +3,7 @@
 define( 'ABSPATH', __DIR__ . '/' );
 
 $options = [
-	'tpw_square_access_token' => 'synthetic-existing-token',
+	'ilungu_club_square_access_token' => 'synthetic-existing-token',
 ];
 
 function get_option( $name, $default = false ) {
@@ -28,7 +28,7 @@ if ( 'synthetic-replacement-token' !== $settings->save_access_token( ' synthetic
 
 $view = file_get_contents( dirname( __DIR__, 2 ) . '/views/square-settings-page.php' );
 
-if ( ! is_string( $view ) || false !== strpos( $view, "get_option( 'tpw_square_access_token' )" ) || false === strpos( $view, 'value=""' ) ) {
+if ( ! is_string( $view ) || false !== strpos( $view, "get_option( 'ilungu_club_square_access_token' )" ) || false === strpos( $view, 'value=""' ) ) {
 	fwrite( STDERR, "Settings view can disclose the stored access token.\n" );
 	exit( 1 );
 }

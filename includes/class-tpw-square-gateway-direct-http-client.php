@@ -22,9 +22,9 @@ class TPW_Square_Gateway_Direct_HTTP_Client {
     }
 
     public static function process_payment( array $args ) {
-        $access_token = get_option( 'tpw_square_access_token' );
-        $is_sandbox   = '1' === (string) get_option( 'tpw_square_sandbox_mode' );
-        $location_id  = get_option( 'tpw_square_location_id' );
+        $access_token = get_option( 'ilungu_club_square_access_token' );
+        $is_sandbox   = '1' === (string) get_option( 'ilungu_club_square_sandbox_mode' );
+        $location_id  = get_option( 'ilungu_club_square_location_id' );
         $idempotency_key = self::get_idempotency_key( $args );
 
         if ( is_wp_error( $idempotency_key ) ) {
@@ -155,8 +155,8 @@ class TPW_Square_Gateway_Direct_HTTP_Client {
             );
         }
 
-        $access_token = get_option( 'tpw_square_access_token' );
-        $is_sandbox   = '1' === (string) get_option( 'tpw_square_sandbox_mode' );
+        $access_token = get_option( 'ilungu_club_square_access_token' );
+        $is_sandbox   = '1' === (string) get_option( 'ilungu_club_square_sandbox_mode' );
 
         if ( empty( $access_token ) ) {
             error_log( '[TPW ERROR] Square payment lookup rejected: missing_access_token.' );
@@ -261,8 +261,8 @@ class TPW_Square_Gateway_Direct_HTTP_Client {
     }
 
     private static function build_request_body( array $args, string $location_id, string $idempotency_key ): array {
-        if ( class_exists( 'TPW_Core_Payments' ) ) {
-            $calc = TPW_Core_Payments::tpw_core_calculate_payable_total( (float) ( $args['amount'] ?? 0 ), 'square' );
+        if ( class_exists( 'iLungu_Club_Payments' ) ) {
+            $calc = iLungu_Club_Payments::ilungu_club_calculate_payable_total( (float) ( $args['amount'] ?? 0 ), 'square' );
             $charge_amount = (float) $calc['total_with_surcharge'];
         } else {
             $charge_amount = (float) ( $args['amount'] ?? 0 );

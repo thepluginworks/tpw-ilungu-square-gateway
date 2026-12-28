@@ -4,9 +4,9 @@ define( 'ABSPATH', __DIR__ . '/' );
 define( 'WP_PLUGIN_DIR', __DIR__ );
 
 $options = array(
-    'tpw_square_access_token' => 'test-access-token',
-    'tpw_square_location_id'  => 'test-location',
-    'tpw_square_sandbox_mode' => '1',
+    'ilungu_club_square_access_token' => 'test-access-token',
+    'ilungu_club_square_location_id'  => 'test-location',
+    'ilungu_club_square_sandbox_mode' => '1',
 );
 $post_requests = array();
 $get_requests  = array();

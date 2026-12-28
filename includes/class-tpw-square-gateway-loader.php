@@ -56,11 +56,11 @@ class TPW_Square_Gateway_Loader {
     }
 
     public static function is_core_available(): bool {
-        if ( function_exists( 'tpw_core_loaded_marker' ) ) {
+        if ( function_exists( 'ilungu_club_loaded_marker' ) ) {
             return true;
         }
 
-        return defined( 'TPW_CORE_VERSION' );
+        return defined( 'ILUNGU_CLUB_VERSION' );
     }
 
     protected function init(): void {

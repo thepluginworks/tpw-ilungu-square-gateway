@@ -11,8 +11,8 @@ class TPW_Square_Gateway_Compatibility_Loader {
     }
 
     public function should_claim_legacy_surface(): bool {
-        if ( function_exists( 'tpw_core_get_square_gateway_legacy_owner' ) ) {
-            return 'addon' === tpw_core_get_square_gateway_legacy_owner();
+        if ( function_exists( 'ilungu_club_get_square_gateway_legacy_owner' ) ) {
+            return 'addon' === ilungu_club_get_square_gateway_legacy_owner();
         }
 
         return false;

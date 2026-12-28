@@ -88,15 +88,15 @@ try {
 	tpw_square_gateway_runtime_assert( true === $route_access->invoke( $admin, 'tpw-square-settings' ), 'Administrator cannot access the Square settings route.' );
 	tpw_square_gateway_runtime_assert( false === $route_access->invoke( $admin, 'unexpected-route' ), 'Administrator can access an unexpected Square settings route.' );
 
-	$nonce = wp_create_nonce( 'tpw_payment_settings-options' );
-	tpw_square_gateway_runtime_assert( false !== wp_verify_nonce( $nonce, 'tpw_payment_settings-options' ), 'Settings API nonce is invalid.' );
-	tpw_square_gateway_runtime_assert( false === wp_verify_nonce( $nonce . 'invalid', 'tpw_payment_settings-options' ), 'Tampered Settings API nonce was accepted.' );
+	$nonce = wp_create_nonce( 'ilungu_club_payment_settings-options' );
+	tpw_square_gateway_runtime_assert( false !== wp_verify_nonce( $nonce, 'ilungu_club_payment_settings-options' ), 'Settings API nonce is invalid.' );
+	tpw_square_gateway_runtime_assert( false === wp_verify_nonce( $nonce . 'invalid', 'ilungu_club_payment_settings-options' ), 'Tampered Settings API nonce was accepted.' );
 
 	wp_set_current_user( $nonadmin_user->ID );
 	tpw_square_gateway_runtime_assert( false === $route_access->invoke( $admin, 'tpw-square-settings' ), 'Non-administrator can access the Square settings route.' );
 
-	$surcharge_option   = 'tpw_surcharge_square_percent';
-	$sandbox_option     = 'tpw_square_sandbox_mode';
+	$surcharge_option   = 'ilungu_club_surcharge_square_percent';
+	$sandbox_option     = 'ilungu_club_square_sandbox_mode';
 	$surcharge_snapshot = tpw_square_gateway_runtime_snapshot_option( $surcharge_option );
 	$sandbox_snapshot   = tpw_square_gateway_runtime_snapshot_option( $sandbox_option );
 

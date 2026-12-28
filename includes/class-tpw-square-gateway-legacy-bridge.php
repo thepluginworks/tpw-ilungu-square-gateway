@@ -60,8 +60,8 @@ class TPW_Square_Gateway_Legacy_Bridge {
         $implementation_file = 'modules/payments/gateways/class-tpw-square-gateway.php';
         $paths               = array();
 
-        if ( defined( 'TPW_CORE_PATH' ) ) {
-            $paths[] = rtrim( (string) TPW_CORE_PATH, '/\\' ) . '/' . $implementation_file;
+        if ( defined( 'ILUNGU_CLUB_PATH' ) ) {
+            $paths[] = rtrim( (string) ILUNGU_CLUB_PATH, '/\\' ) . '/' . $implementation_file;
         }
 
         $paths[] = WP_PLUGIN_DIR . '/tpw-flexiclub/' . $implementation_file;

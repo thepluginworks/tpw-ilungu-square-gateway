@@ -12,9 +12,9 @@ if ( ! is_string( $runtime_source ) || ! is_string( $http_source ) || ! is_strin
 
 foreach ( array(
 	'render_settings_route(',
-	'tpw_square_access_token',
-	'tpw_square_app_id',
-	'tpw_square_location_id',
+	'ilungu_club_square_access_token',
+	'ilungu_club_square_app_id',
+	'ilungu_club_square_location_id',
 ) as $forbidden_fragment ) {
 	if ( false !== strpos( $runtime_source, $forbidden_fragment ) ) {
 		fwrite( STDERR, "Runtime harness reads credential-bearing settings output: {$forbidden_fragment}\n" );
