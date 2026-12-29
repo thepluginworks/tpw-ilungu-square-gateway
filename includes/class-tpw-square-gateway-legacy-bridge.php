@@ -64,7 +64,6 @@ class iLungu_Square_Gateway_Legacy_Bridge {
             $paths[] = rtrim( (string) ILUNGU_CLUB_PATH, '/\\' ) . '/' . $implementation_file;
         }
 
-        $paths[] = WP_PLUGIN_DIR . '/tpw-flexiclub/' . $implementation_file;
         $paths[] = WP_PLUGIN_DIR . '/tpw-ilungu-club/' . $implementation_file;
 
         return array_unique( $paths );
