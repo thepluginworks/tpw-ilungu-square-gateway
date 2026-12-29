@@ -38,12 +38,12 @@ foreach ( array(
 	'SELECT option_name',
 	'limit_response_size',
 	'CURLOPT_WRITEFUNCTION',
-	'tpw_square_gateway_http_restore_option( $credential_option',
+	'ilungu_square_gateway_http_restore_option( $credential_option',
 	"'secure_auth'",
 	'SECURE_AUTH_COOKIE',
 	"SELECT option_value FROM {\$wpdb->options}",
 	"wp_cache_delete( 'alloptions', 'options' )",
-	'TPW_SQUARE_GATEWAY_TEST_SUITE',
+	'ILUNGU_SQUARE_GATEWAY_TEST_SUITE',
 ) as $required_fragment ) {
 	if ( false === strpos( $http_source . $runner_source, $required_fragment ) ) {
 		fwrite( STDERR, "HTTP harness lacks credential-isolation guard: {$required_fragment}\n" );

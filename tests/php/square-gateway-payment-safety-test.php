@@ -115,13 +115,13 @@ require dirname( __DIR__, 2 ) . '/includes/class-tpw-square-gateway-direct-http-
 require dirname( __DIR__, 2 ) . '/includes/class-tpw-square-gateway-legacy-bridge.php';
 
 $post_queue[] = payment_response();
-$legacy_response = TPW_Square_Gateway_Direct_HTTP_Client::process_payment(
+$legacy_response = iLungu_Square_Gateway_Direct_HTTP_Client::process_payment(
     array(
         'amount' => 12.34,
         'nonce'  => 'test-nonce',
     )
 );
-assert_same( true, $legacy_response instanceof TPW_Square_Gateway_Create_Payment_Response, 'Legacy payment response type changed.' );
+assert_same( true, $legacy_response instanceof iLungu_Square_Gateway_Create_Payment_Response, 'Legacy payment response type changed.' );
 $legacy_body = json_decode( $post_requests[0]['args']['body'], true );
 assert_same( 'sq_00000000-0000-4000-8000-000000000001', $legacy_body['idempotency_key'], 'Omitted idempotency key must retain generated-key behavior.' );
 
@@ -132,8 +132,8 @@ $stable_args = array(
 );
 $post_queue[] = payment_response( 'COMPLETED', 'square-payment-stable' );
 $post_queue[] = payment_response( 'COMPLETED', 'square-payment-stable' );
-$first_retry_response  = TPW_Square_Gateway_Direct_HTTP_Client::process_payment( $stable_args );
-$second_retry_response = TPW_Square_Gateway_Direct_HTTP_Client::process_payment( $stable_args );
+$first_retry_response  = iLungu_Square_Gateway_Direct_HTTP_Client::process_payment( $stable_args );
+$second_retry_response = iLungu_Square_Gateway_Direct_HTTP_Client::process_payment( $stable_args );
 $first_retry_body      = json_decode( $post_requests[1]['args']['body'], true );
 $second_retry_body     = json_decode( $post_requests[2]['args']['body'], true );
 assert_same( 'tickets-reservation-123', $first_retry_body['idempotency_key'], 'Caller key was not passed unchanged.' );
@@ -141,7 +141,7 @@ assert_same( $first_retry_body, $second_retry_body, 'Same-key retry did not pres
 assert_same( 'square-payment-stable', $first_retry_response->getPayment()->getId(), 'Stable-key payment identity changed.' );
 assert_same( 'square-payment-stable', $second_retry_response->getPayment()->getId(), 'Same-key retry did not return the original payment identity.' );
 
-$invalid_key_response = TPW_Square_Gateway_Direct_HTTP_Client::process_payment(
+$invalid_key_response = iLungu_Square_Gateway_Direct_HTTP_Client::process_payment(
     array(
         'amount'          => 12.34,
         'nonce'           => 'test-nonce',
@@ -153,7 +153,7 @@ assert_same( 'failed', $invalid_key_response->get_error_data()['outcome'], 'Inva
 assert_same( 3, count( $post_requests ), 'Invalid idempotency key must not reach Square.' );
 
 $post_queue[] = new WP_Error( 'http_request_failed', 'timeout' );
-$timeout_response = TPW_Square_Gateway_Direct_HTTP_Client::process_payment( $stable_args );
+$timeout_response = iLungu_Square_Gateway_Direct_HTTP_Client::process_payment( $stable_args );
 assert_same( 'square_payment_error', $timeout_response->get_error_code(), 'Transport error code changed.' );
 assert_same( 'uncertain', $timeout_response->get_error_data()['outcome'], 'Transport failure must be uncertain.' );
 assert_same( true, $timeout_response->get_error_data()['retry_with_same_idempotency_key'], 'Transport failure must require same-key retry.' );
@@ -162,14 +162,14 @@ $post_queue[] = array(
     'status' => 200,
     'body'   => '{',
 );
-$invalid_json_response = TPW_Square_Gateway_Direct_HTTP_Client::process_payment( $stable_args );
+$invalid_json_response = iLungu_Square_Gateway_Direct_HTTP_Client::process_payment( $stable_args );
 assert_same( 'uncertain', $invalid_json_response->get_error_data()['outcome'], 'Invalid payment JSON must be uncertain.' );
 
 $lookup_statuses = array( 'COMPLETED', 'PENDING', 'APPROVED', 'FAILED', 'CANCELED' );
 foreach ( $lookup_statuses as $lookup_status ) {
     $get_queue[] = payment_response( $lookup_status, 'square-payment-lookup-' . strtolower( $lookup_status ) );
-    $lookup_response = TPW_Square_Gateway_Direct_HTTP_Client::get_payment( 'square-payment-lookup-' . strtolower( $lookup_status ) );
-    assert_same( true, $lookup_response instanceof TPW_Square_Gateway_Create_Payment_Response, 'Payment lookup response type changed.' );
+    $lookup_response = iLungu_Square_Gateway_Direct_HTTP_Client::get_payment( 'square-payment-lookup-' . strtolower( $lookup_status ) );
+    assert_same( true, $lookup_response instanceof iLungu_Square_Gateway_Create_Payment_Response, 'Payment lookup response type changed.' );
     assert_same( $lookup_status, (string) $lookup_response->getPayment()->getStatus(), 'Payment lookup status was not preserved.' );
 }
 assert_same( 'https://connect.squareupsandbox.com/v2/payments/square-payment-lookup-completed', $get_requests[0]['url'], 'Payment lookup URL is incorrect.' );
@@ -189,17 +189,17 @@ $get_queue[] = array(
         )
     ),
 );
-$not_found_response = TPW_Square_Gateway_Direct_HTTP_Client::get_payment( 'missing-payment' );
+$not_found_response = iLungu_Square_Gateway_Direct_HTTP_Client::get_payment( 'missing-payment' );
 assert_same( 'square_invalid_request', $not_found_response->get_error_code(), 'Lookup error code normalization changed.' );
 assert_same( 'failed', $not_found_response->get_error_data()['outcome'], 'Known lookup failure must be failed.' );
 
 $get_queue[] = new WP_Error( 'http_request_failed', 'timeout' );
-$lookup_timeout = TPW_Square_Gateway_Direct_HTTP_Client::get_payment( 'square-payment-lookup' );
+$lookup_timeout = iLungu_Square_Gateway_Direct_HTTP_Client::get_payment( 'square-payment-lookup' );
 assert_same( 'uncertain', $lookup_timeout->get_error_data()['outcome'], 'Lookup transport failure must be uncertain.' );
 
-TPW_Square_Gateway_Legacy_Bridge::bootstrap();
+iLungu_Square_Gateway_Legacy_Bridge::bootstrap();
 $get_queue[] = payment_response( 'COMPLETED', 'square-payment-proxy' );
-$proxy_response = TPW_Square_Gateway::get_payment( 'square-payment-proxy' );
+$proxy_response = iLungu_Square_Gateway::get_payment( 'square-payment-proxy' );
 assert_same( 'square-payment-proxy', $proxy_response->getPayment()->getId(), 'Legacy proxy did not forward get_payment.' );
 
 $client_source = file_get_contents( dirname( __DIR__, 2 ) . '/includes/class-tpw-square-gateway-direct-http-client.php' );

@@ -49,7 +49,7 @@ You need a Square application ID, access token, and location ID for the account 
 
 = Who owns the Square credentials? =
 
-The Square account owner supplies and controls the credentials. Do not send access tokens in support requests, screenshots, source code, or repository issues. Square settings are available only from the administrator-protected iLungu Club settings route. Existing `tpw_square_*` settings are retained on uninstall for iLungu Club compatibility.
+The Square account owner supplies and controls the credentials. Do not send access tokens in support requests, screenshots, source code, or repository issues. Square settings are available only from the administrator-protected iLungu Club settings route. Shared `ilungu_club_square_*` settings are retained on uninstall for iLungu Club compatibility.
 
 = Where do I get setup support? =
 

@@ -14,7 +14,7 @@ function get_option( $name, $default = false ) {
 
 require_once dirname( __DIR__, 2 ) . '/includes/class-tpw-square-gateway-settings.php';
 
-$settings = new TPW_Square_Gateway_Settings();
+$settings = new iLungu_Square_Gateway_Settings();
 
 if ( 'synthetic-existing-token' !== $settings->save_access_token( '' ) ) {
 	fwrite( STDERR, "Blank access token did not preserve the stored value.\n" );

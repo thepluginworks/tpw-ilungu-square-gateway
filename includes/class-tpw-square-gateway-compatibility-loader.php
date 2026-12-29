@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class TPW_Square_Gateway_Compatibility_Loader {
+class iLungu_Square_Gateway_Compatibility_Loader {
 
     public function register_hooks(): void {
         add_action( 'plugins_loaded', [ $this, 'maybe_boot_legacy_bridge' ], 30 );
@@ -23,7 +23,7 @@ class TPW_Square_Gateway_Compatibility_Loader {
     }
 
     public function get_bridge_target_class(): string {
-        return 'TPW_Square_Gateway';
+        return 'iLungu_Square_Gateway';
     }
 
     public function can_boot_bridge(): bool {
@@ -35,7 +35,7 @@ class TPW_Square_Gateway_Compatibility_Loader {
             return false;
         }
 
-        return class_exists( 'TPW_Square_Gateway_Legacy_Bridge', false );
+        return class_exists( 'iLungu_Square_Gateway_Legacy_Bridge', false );
     }
 
     public function maybe_boot_legacy_bridge(): void {
@@ -43,6 +43,6 @@ class TPW_Square_Gateway_Compatibility_Loader {
             return;
         }
 
-        TPW_Square_Gateway_Legacy_Bridge::bootstrap();
+        iLungu_Square_Gateway_Legacy_Bridge::bootstrap();
     }
 }

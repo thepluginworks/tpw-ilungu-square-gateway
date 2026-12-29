@@ -13,11 +13,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class TPW_Square_Gateway_Updater {
+class iLungu_Square_Gateway_Updater {
     const MANIFEST_URL = 'https://thepluginworks.github.io/tpw-ilungu-square-gateway/tpw-ilungu-square-gateway.json';
     const PLUGIN_SLUG = 'tpw-ilungu-square-gateway';
     const PLUGIN_BASENAME = 'tpw-ilungu-square-gateway/ilungu-square-gateway.php';
-    const CACHE_KEY = 'tpw_square_gateway_update_manifest';
+    const CACHE_KEY = 'ilungu_square_gateway_update_manifest';
     const CACHE_TTL = 12 * HOUR_IN_SECONDS;
     const FAILURE_CACHE_TTL = HOUR_IN_SECONDS;
     const HOMEPAGE = 'https://thepluginworks.com/';
@@ -124,7 +124,7 @@ class TPW_Square_Gateway_Updater {
         }
 
         $manifest = self::get_manifest();
-        $version = ! empty( $manifest['version'] ) ? $manifest['version'] : TPW_SQUARE_GATEWAY_VERSION;
+        $version = ! empty( $manifest['version'] ) ? $manifest['version'] : ILUNGU_SQUARE_GATEWAY_VERSION;
         $download_link = ! empty( $manifest['download_url'] ) ? $manifest['download_url'] : self::RELEASES_URL;
 
         return (object) array(
@@ -237,7 +237,7 @@ class TPW_Square_Gateway_Updater {
             self::MANIFEST_URL,
             array(
                 'timeout'    => 10,
-                'user-agent' => 'iLungu Square Gateway Updater/' . TPW_SQUARE_GATEWAY_VERSION . '; ' . home_url( '/' ),
+                'user-agent' => 'iLungu Square Gateway Updater/' . ILUNGU_SQUARE_GATEWAY_VERSION . '; ' . home_url( '/' ),
             )
         );
 
@@ -387,8 +387,8 @@ class TPW_Square_Gateway_Updater {
             }
         }
 
-        if ( defined( 'TPW_SQUARE_GATEWAY_VERSION' ) ) {
-            return trim( (string) TPW_SQUARE_GATEWAY_VERSION );
+        if ( defined( 'ILUNGU_SQUARE_GATEWAY_VERSION' ) ) {
+            return trim( (string) ILUNGU_SQUARE_GATEWAY_VERSION );
         }
 
         return '';
@@ -432,7 +432,7 @@ class TPW_Square_Gateway_Updater {
      * @return string
      */
     private static function build_changelog_section() {
-        $changelog_file = TPW_SQUARE_GATEWAY_PATH . 'CHANGELOG.md';
+        $changelog_file = ILUNGU_SQUARE_GATEWAY_PATH . 'CHANGELOG.md';
 
         if ( ! file_exists( $changelog_file ) || ! is_readable( $changelog_file ) ) {
             return '<p>See the project changelog for recent release notes.</p>';

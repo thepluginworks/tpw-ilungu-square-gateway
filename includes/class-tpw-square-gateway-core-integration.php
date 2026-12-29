@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class TPW_Square_Gateway_Core_Integration {
+class iLungu_Square_Gateway_Core_Integration {
 
     public function register_hooks(): void {
         add_filter( 'ilungu_club/square_gateway_addon_active', [ $this, 'declare_addon_active' ], 100 );
@@ -37,12 +37,12 @@ class TPW_Square_Gateway_Core_Integration {
 
         $sdk_url = $this->get_square_sdk_url();
 
-        if ( ! wp_script_is( 'square-web-payments', 'registered' ) ) {
-            wp_register_script( 'square-web-payments', $sdk_url, array(), null, true );
+        if ( ! wp_script_is( 'ilungu-square-gateway-web-payments', 'registered' ) ) {
+            wp_register_script( 'ilungu-square-gateway-web-payments', $sdk_url, array(), null, true );
         }
 
-        if ( ! wp_script_is( 'square-web-payments', 'enqueued' ) ) {
-            wp_enqueue_script( 'square-web-payments' );
+        if ( ! wp_script_is( 'ilungu-square-gateway-web-payments', 'enqueued' ) ) {
+            wp_enqueue_script( 'ilungu-square-gateway-web-payments' );
         }
 
         return $config;

@@ -4,10 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class TPW_Square_Gateway_Admin {
+class iLungu_Square_Gateway_Admin {
 
-    public const CORE_MISSING_NOTICE_TRANSIENT = 'tpw_square_gateway_core_missing_notice';
-    public const SQUARE_SETTINGS_PAGE_SLUG = 'tpw-square-settings';
+    public const CORE_MISSING_NOTICE_TRANSIENT = 'ilungu_square_gateway_core_missing_notice';
+    public const SQUARE_SETTINGS_PAGE_SLUG = 'ilungu-square-gateway-settings';
 
     /**
      * @var bool
@@ -56,7 +56,7 @@ class TPW_Square_Gateway_Admin {
             return;
         }
 
-        include TPW_SQUARE_GATEWAY_PATH . 'views/square-settings-page.php';
+        include ILUNGU_SQUARE_GATEWAY_PATH . 'views/square-settings-page.php';
     }
 
     protected function can_render_settings_route( $route_slug ): bool {

@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class TPW_Square_Gateway_Direct_HTTP_Client {
+class iLungu_Square_Gateway_Direct_HTTP_Client {
 
     private const API_VERSION = '2026-01-22';
     private const SANDBOX_API_BASE = 'https://connect.squareupsandbox.com';
@@ -12,7 +12,7 @@ class TPW_Square_Gateway_Direct_HTTP_Client {
     private const IDEMPOTENCY_KEY_MAX_LENGTH = 192;
 
     public static function is_enabled(): bool {
-        $methods = get_option( 'tpw_active_payment_methods', [] );
+        $methods = get_option( 'ilungu_square_gateway_active_payment_methods', [] );
 
         return in_array( 'square', $methods, true );
     }
@@ -139,7 +139,7 @@ class TPW_Square_Gateway_Direct_HTTP_Client {
             );
         }
 
-        return new TPW_Square_Gateway_Create_Payment_Response( $payload, $status_code );
+        return new iLungu_Square_Gateway_Create_Payment_Response( $payload, $status_code );
     }
 
     public static function get_payment( string $payment_id ) {
@@ -257,7 +257,7 @@ class TPW_Square_Gateway_Direct_HTTP_Client {
             );
         }
 
-        return new TPW_Square_Gateway_Create_Payment_Response( $payload, $status_code );
+        return new iLungu_Square_Gateway_Create_Payment_Response( $payload, $status_code );
     }
 
     private static function build_request_body( array $args, string $location_id, string $idempotency_key ): array {
@@ -471,7 +471,7 @@ class TPW_Square_Gateway_Direct_HTTP_Client {
     }
 }
 
-class TPW_Square_Gateway_Create_Payment_Response implements JsonSerializable {
+class iLungu_Square_Gateway_Create_Payment_Response implements JsonSerializable {
 
     /**
      * @var mixed
@@ -496,7 +496,7 @@ class TPW_Square_Gateway_Create_Payment_Response implements JsonSerializable {
     public function __construct( array $payload, int $status_code ) {
         $this->payload      = $payload;
         $this->status_code  = $status_code;
-        $this->payment      = TPW_Square_Gateway_Data_Object::wrap( $payload['payment'] ?? null );
+        $this->payment      = iLungu_Square_Gateway_Data_Object::wrap( $payload['payment'] ?? null );
         $this->errors       = is_array( $payload['errors'] ?? null ) ? $payload['errors'] : [];
     }
 
@@ -536,7 +536,7 @@ class TPW_Square_Gateway_Create_Payment_Response implements JsonSerializable {
     }
 
     public function __get( string $name ) {
-        return TPW_Square_Gateway_Data_Object::wrap( $this->payload[ $name ] ?? null );
+        return iLungu_Square_Gateway_Data_Object::wrap( $this->payload[ $name ] ?? null );
     }
 
     public function __isset( string $name ): bool {
@@ -551,7 +551,7 @@ class TPW_Square_Gateway_Create_Payment_Response implements JsonSerializable {
                 $key = strtolower( preg_replace( '/(?<!^)[A-Z]/', '_$0', $suffix ) );
 
                 if ( array_key_exists( $key, $this->payload ) ) {
-                    return TPW_Square_Gateway_Data_Object::wrap( $this->payload[ $key ] );
+                    return iLungu_Square_Gateway_Data_Object::wrap( $this->payload[ $key ] );
                 }
             }
         }
@@ -560,7 +560,7 @@ class TPW_Square_Gateway_Create_Payment_Response implements JsonSerializable {
     }
 }
 
-class TPW_Square_Gateway_Data_Object implements JsonSerializable {
+class iLungu_Square_Gateway_Data_Object implements JsonSerializable {
 
     /**
      * @var array<string,mixed>
@@ -622,7 +622,7 @@ class TPW_Square_Gateway_Data_Object implements JsonSerializable {
     }
 
     public function getStatus() {
-        return TPW_Square_Gateway_Enum_Value::wrap( $this->data['status'] ?? null );
+        return iLungu_Square_Gateway_Enum_Value::wrap( $this->data['status'] ?? null );
     }
 
     public function getReferenceId() {
@@ -646,7 +646,7 @@ class TPW_Square_Gateway_Data_Object implements JsonSerializable {
     }
 
     public function getSourceType() {
-        return TPW_Square_Gateway_Enum_Value::wrap( $this->data['source_type'] ?? null );
+        return iLungu_Square_Gateway_Enum_Value::wrap( $this->data['source_type'] ?? null );
     }
 
     public function getAmountMoney() {
@@ -678,7 +678,7 @@ class TPW_Square_Gateway_Data_Object implements JsonSerializable {
             return $value->toArray();
         }
 
-        if ( $value instanceof TPW_Square_Gateway_Enum_Value ) {
+        if ( $value instanceof iLungu_Square_Gateway_Enum_Value ) {
             return $value->value;
         }
 
@@ -700,7 +700,7 @@ class TPW_Square_Gateway_Data_Object implements JsonSerializable {
     }
 }
 
-class TPW_Square_Gateway_Enum_Value {
+class iLungu_Square_Gateway_Enum_Value {
 
     /**
      * @var string|null
@@ -725,21 +725,21 @@ class TPW_Square_Gateway_Enum_Value {
 }
 
 if ( ! class_exists( 'Square\\Types\\CreatePaymentResponse', false ) ) {
-    class_alias( 'TPW_Square_Gateway_Create_Payment_Response', 'Square\\Types\\CreatePaymentResponse' );
+    class_alias( 'iLungu_Square_Gateway_Create_Payment_Response', 'Square\\Types\\CreatePaymentResponse' );
 }
 
 if ( ! class_exists( 'Square\\Types\\Payment', false ) ) {
-    class_alias( 'TPW_Square_Gateway_Data_Object', 'Square\\Types\\Payment' );
+    class_alias( 'iLungu_Square_Gateway_Data_Object', 'Square\\Types\\Payment' );
 }
 
 if ( ! class_exists( 'Square\\Types\\Money', false ) ) {
-    class_alias( 'TPW_Square_Gateway_Data_Object', 'Square\\Types\\Money' );
+    class_alias( 'iLungu_Square_Gateway_Data_Object', 'Square\\Types\\Money' );
 }
 
 if ( ! class_exists( 'Square\\Types\\CardPaymentDetails', false ) ) {
-    class_alias( 'TPW_Square_Gateway_Data_Object', 'Square\\Types\\CardPaymentDetails' );
+    class_alias( 'iLungu_Square_Gateway_Data_Object', 'Square\\Types\\CardPaymentDetails' );
 }
 
 if ( ! class_exists( 'Square\\Types\\Card', false ) ) {
-    class_alias( 'TPW_Square_Gateway_Data_Object', 'Square\\Types\\Card' );
+    class_alias( 'iLungu_Square_Gateway_Data_Object', 'Square\\Types\\Card' );
 }

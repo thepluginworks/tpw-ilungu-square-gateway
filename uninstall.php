@@ -8,4 +8,4 @@ require_once __DIR__ . '/includes/class-tpw-square-gateway-updater.php';
 require_once __DIR__ . '/includes/class-tpw-square-gateway-admin.php';
 require_once __DIR__ . '/includes/class-tpw-square-gateway-lifecycle.php';
 
-TPW_Square_Gateway_Lifecycle::uninstall();
+iLungu_Square_Gateway_Lifecycle::uninstall();

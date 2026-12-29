@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class TPW_Square_Gateway_Settings {
+class iLungu_Square_Gateway_Settings {
 
     public function register_hooks(): void {
         add_action( 'admin_init', [ $this, 'register_settings' ], 20 );
@@ -44,9 +44,9 @@ class TPW_Square_Gateway_Settings {
         );
         register_setting(
             'ilungu_club_payment_settings',
-            TPW_Square_Gateway_Lifecycle::DELETE_DATA_OPTION,
+            iLungu_Square_Gateway_Lifecycle::DELETE_DATA_OPTION,
             [
-                'sanitize_callback' => [ 'TPW_Square_Gateway_Lifecycle', 'sanitize_delete_data_on_uninstall' ],
+                'sanitize_callback' => [ 'iLungu_Square_Gateway_Lifecycle', 'sanitize_delete_data_on_uninstall' ],
             ]
         );
     }

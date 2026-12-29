@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class TPW_Square_Gateway_Webhook_Controller {
+class iLungu_Square_Gateway_Webhook_Controller {
 
     public function register_hooks(): void {
         // Webhook routes and verification are intentionally deferred.

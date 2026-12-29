@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class TPW_Square_Gateway_Legacy_Bridge {
+class iLungu_Square_Gateway_Legacy_Bridge {
 
     /**
      * @var bool
@@ -21,7 +21,7 @@ class TPW_Square_Gateway_Legacy_Bridge {
             return;
         }
 
-        class_alias( 'TPW_Square_Gateway_Legacy_Bridge_Proxy', self::target_class() );
+        class_alias( 'iLungu_Square_Gateway_Legacy_Bridge_Proxy', self::target_class() );
 
         self::$booted = true;
     }
@@ -31,11 +31,11 @@ class TPW_Square_Gateway_Legacy_Bridge {
     }
 
     public static function target_class(): string {
-        return 'TPW_Square_Gateway';
+        return 'iLungu_Square_Gateway';
     }
 
     public static function implementation_class(): string {
-        return 'TPW_Core_Square_Gateway_Legacy';
+        return 'iLungu_Club_Square_Gateway_Legacy';
     }
 
     public static function load_core_implementation(): void {
@@ -71,31 +71,31 @@ class TPW_Square_Gateway_Legacy_Bridge {
     }
 }
 
-class TPW_Square_Gateway_Legacy_Bridge_Proxy {
+class iLungu_Square_Gateway_Legacy_Bridge_Proxy {
 
     public static function is_enabled(): bool {
-        return TPW_Square_Gateway_Direct_HTTP_Client::is_enabled();
+        return iLungu_Square_Gateway_Direct_HTTP_Client::is_enabled();
     }
 
     public static function label(): string {
-        return TPW_Square_Gateway_Direct_HTTP_Client::label();
+        return iLungu_Square_Gateway_Direct_HTTP_Client::label();
     }
 
     public static function process_payment( array $args ) {
-        return TPW_Square_Gateway_Direct_HTTP_Client::process_payment( $args );
+        return iLungu_Square_Gateway_Direct_HTTP_Client::process_payment( $args );
     }
 
     public static function __callStatic( string $name, array $arguments ) {
-        if ( is_callable( [ 'TPW_Square_Gateway_Direct_HTTP_Client', $name ] ) ) {
-            return call_user_func_array( [ 'TPW_Square_Gateway_Direct_HTTP_Client', $name ], $arguments );
+        if ( is_callable( [ 'iLungu_Square_Gateway_Direct_HTTP_Client', $name ] ) ) {
+            return call_user_func_array( [ 'iLungu_Square_Gateway_Direct_HTTP_Client', $name ], $arguments );
         }
 
-        TPW_Square_Gateway_Legacy_Bridge::load_core_implementation();
+        iLungu_Square_Gateway_Legacy_Bridge::load_core_implementation();
 
-        if ( ! is_callable( [ TPW_Square_Gateway_Legacy_Bridge::implementation_class(), $name ] ) ) {
+        if ( ! is_callable( [ iLungu_Square_Gateway_Legacy_Bridge::implementation_class(), $name ] ) ) {
             throw new BadMethodCallException( 'Unknown method ' . $name );
         }
 
-        return call_user_func_array( [ TPW_Square_Gateway_Legacy_Bridge::implementation_class(), $name ], $arguments );
+        return call_user_func_array( [ iLungu_Square_Gateway_Legacy_Bridge::implementation_class(), $name ], $arguments );
     }
 }
