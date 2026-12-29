@@ -5,7 +5,7 @@
  * Description: Square payment gateway add-on for iLungu Club with direct HTTP payment processing and frontend SDK ownership.
  * Author: ThePluginWorks
  * Author URI: https://thepluginworks.com/
- * Version: 1.2.0
+ * Version: 2.0.0
  * License: GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: tpw-square-gateway
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'ILUNGU_SQUARE_GATEWAY_PLUGIN_VERSION' ) ) {
-    define( 'ILUNGU_SQUARE_GATEWAY_PLUGIN_VERSION', '1.2.0' );
+    define( 'ILUNGU_SQUARE_GATEWAY_PLUGIN_VERSION', '2.0.0' );
 }
 
 if ( ! defined( 'ILUNGU_SQUARE_GATEWAY_VERSION' ) ) {

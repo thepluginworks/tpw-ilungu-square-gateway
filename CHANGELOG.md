@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.0.0] - 2026-12-29
+
+- Read checkout eligibility and payment settings from Club 3.0 and remove the obsolete Club lookup.
+- Update related iLungu plugins together. Migrate saved references to retired names before switching an existing site.
+
 ## 1.2.0 - 2026-11-23
 
 - Added payment lookup and caller-supplied idempotency keys for payment recovery.

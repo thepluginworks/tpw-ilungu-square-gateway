@@ -3,7 +3,7 @@ Contributors: thepluginworks
 Tags: square, payments, tpw
 Requires at least: 6.5
 Requires PHP: 8.3
-Stable tag: 1.2.0
+Stable tag: 2.0.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -60,6 +60,10 @@ Use the established iLungu Club support channel for site-specific setup help. Do
 Deactivation is non-destructive. Uninstall preserves data by default. An administrator can enable Delete all plugin data on uninstall from the Square settings page; that opt-in removes only Square Gateway-owned local runtime state. Existing Square settings, iLungu Club payment records, and remote Square/provider records are always preserved.
 
 == Changelog ==
+
+= 2.0.0 =
+* Read checkout eligibility and payment settings from Club 3.0 and remove the obsolete Club lookup.
+* Update related iLungu plugins together. Migrate saved references to retired names before switching an existing site.
 
 = 1.2.0 =
 
