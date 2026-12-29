@@ -211,4 +211,21 @@ foreach ( array(
     assert_same( false, false !== strpos( $client_source, $unsafe_log_fragment ), 'Sensitive payment diagnostic was added: ' . $unsafe_log_fragment );
 }
 
+// No independent gateway flag may override Club's checkout eligibility.
+assert_same( false, iLungu_Square_Gateway_Direct_HTTP_Client::is_enabled(), 'Missing Club must fail closed.' );
+if ( ! class_exists( 'iLungu_Club_Payments_Manager' ) ) {
+    class iLungu_Club_Payments_Manager {
+        public static $available = false;
+
+        public static function is_method_usable( $slug ) {
+            return 'square' === $slug && self::$available;
+        }
+    }
+}
+assert_same( false, iLungu_Square_Gateway_Direct_HTTP_Client::is_enabled(), 'Disabled Square must stay disabled.' );
+iLungu_Club_Payments_Manager::$available = true;
+assert_same( true, iLungu_Square_Gateway_Direct_HTTP_Client::is_enabled(), 'Enabled Square must be visible.' );
+iLungu_Club_Payments_Manager::$available = false;
+assert_same( false, iLungu_Square_Gateway_Direct_HTTP_Client::is_enabled(), 'Settings changes must take effect immediately.' );
+
 echo "square gateway payment safety tests passed\n";
