@@ -11,7 +11,7 @@ class iLungu_Square_Gateway_Settings {
     }
 
     public function register_settings(): void {
-        register_setting( 'ilungu_club_payment_settings', 'ilungu_club_square_app_id' );
+        register_setting( 'ilungu_club_payment_settings', 'ilungu_club_square_app_id', [ 'sanitize_callback' => 'sanitize_text_field' ] );
         register_setting(
             'ilungu_club_payment_settings',
             'ilungu_club_square_access_token',
@@ -19,8 +19,8 @@ class iLungu_Square_Gateway_Settings {
                 'sanitize_callback' => [ $this, 'save_access_token' ],
             ]
         );
-        register_setting( 'ilungu_club_payment_settings', 'ilungu_club_square_location_id' );
-        register_setting( 'ilungu_club_payment_settings', 'ilungu_club_square_sandbox_mode' );
+        register_setting( 'ilungu_club_payment_settings', 'ilungu_club_square_location_id', [ 'sanitize_callback' => 'sanitize_text_field' ] );
+        register_setting( 'ilungu_club_payment_settings', 'ilungu_club_square_sandbox_mode', [ 'sanitize_callback' => 'absint' ] );
         register_setting(
             'ilungu_club_payment_settings',
             'ilungu_club_label_square',
@@ -71,13 +71,31 @@ class iLungu_Square_Gateway_Settings {
         return (string) get_option( 'ilungu_club_square_access_token', '' );
     }
 
+    private static function load_registry(): void {
+        if ( ! class_exists( 'iLungu_Club_Payment_DB' ) && defined( 'ILUNGU_CLUB_PATH' ) ) {
+            $file = trailingslashit( ILUNGU_CLUB_PATH ) . 'modules/payments/class-tpw-payment-db.php';
+            if ( is_readable( $file ) ) {
+                require_once $file;
+            }
+        }
+    }
+
+    public static function method_label(): string {
+        self::load_registry();
+        if ( is_callable( [ 'iLungu_Club_Payment_DB', 'get_method_name' ] ) ) {
+            return (string) iLungu_Club_Payment_DB::get_method_name( 'square' );
+        }
+
+        return (string) get_option( 'ilungu_club_label_square', '' );
+    }
+
     public function save_method_label_square( $value ): string {
-        $label = sanitize_text_field( (string) $value );
+        self::load_registry();
+        if ( is_callable( [ 'iLungu_Club_Payment_DB', 'save_method_name' ] ) ) {
+            return (string) iLungu_Club_Payment_DB::save_method_name( 'square', $value );
+        }
 
-        global $wpdb;
-        $table = $wpdb->prefix . 'ilungu_club_payment_methods';
-        $wpdb->update( $table, [ 'name' => $label ], [ 'slug' => 'square' ] );
-
-        return $label;
+        add_settings_error( 'ilungu_club_payment_label', 'registry_missing', __( 'Could not save the payment label. Check that iLungu Club is active and try again.', 'tpw-square-gateway' ) );
+        return (string) get_option( 'ilungu_club_label_square', '' );
     }
 }

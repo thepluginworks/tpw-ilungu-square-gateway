@@ -12,7 +12,7 @@ class iLungu_Square_Gateway_Direct_HTTP_Client {
     private const IDEMPOTENCY_KEY_MAX_LENGTH = 192;
 
     public static function is_enabled(): bool {
-        // Club owns the payment-method table, configuration and gateway availability.
+        // Club checks the saved method against this gateway's registered configuration.
         return is_callable( [ 'iLungu_Club_Payments_Manager', 'is_method_usable' ] )
             && iLungu_Club_Payments_Manager::is_method_usable( 'square' );
     }

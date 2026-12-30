@@ -52,6 +52,9 @@ class iLungu_Square_Gateway_Loader {
     }
 
     public static function deactivate(): void {
+        if ( method_exists( 'iLungu_Club_Payments_Manager', 'gateways' ) ) {
+            iLungu_Square_Gateway_Method::sync( false );
+        }
         delete_transient( iLungu_Square_Gateway_Admin::CORE_MISSING_NOTICE_TRANSIENT );
     }
 

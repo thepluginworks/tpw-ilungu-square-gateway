@@ -8,27 +8,27 @@ if ( function_exists( 'ilungu_club_render_settings_header' ) ) {
     ilungu_club_render_settings_header( 'Square Payment Settings' );
 }
 
-$currency_symbol = '£';
+$ilungu_square_currency_symbol = '£';
 if ( function_exists( 'ilungu_club_get_currency_symbol' ) ) {
-    $currency_symbol = ilungu_club_get_currency_symbol();
+    $ilungu_square_currency_symbol = ilungu_club_get_currency_symbol();
 } else {
-    $currency_symbol = get_option( 'ilungu_club_currency_symbol', '£' );
+    $ilungu_square_currency_symbol = get_option( 'ilungu_club_currency_symbol', '£' );
 }
 
-global $wpdb;
-$payment_methods_table = $wpdb->prefix . 'ilungu_club_payment_methods';
-$current_label = $wpdb->get_var(
-    $wpdb->prepare( "SELECT name FROM $payment_methods_table WHERE slug = %s", 'square' )
-);
+$ilungu_square_current_label = iLungu_Square_Gateway_Settings::method_label();
 
-if ( ! is_string( $current_label ) || '' == $current_label ) {
-    $current_label = 'Pay by Card (via Square)';
+if ( ! is_string( $ilungu_square_current_label ) || '' == $ilungu_square_current_label ) {
+    $ilungu_square_current_label = 'Pay by Card (via Square)';
 }
 ?>
 <div class="ilungu-club-admin-ui"><div class="wrap">
     <p><a href="<?php echo esc_url( ilungu_club_get_payment_methods_settings_url() ); ?>" class="button"><?php esc_html_e( 'Back to Payment Methods', 'tpw-square-gateway' ); ?></a></p>
-    <?php if ( ! empty( $_GET['settings-updated'] ) ) : ?>
+    <?php if ( get_settings_errors( 'ilungu_club_payment_label' ) ) : ?>
+        <?php settings_errors( 'ilungu_club_payment_label' ); ?>
+    <?php elseif ( wp_list_filter( get_settings_errors( 'general' ), [ 'code' => 'settings_updated', 'type' => 'success' ] ) ) : ?>
         <div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Square settings updated successfully.', 'tpw-square-gateway' ); ?></p></div>
+    <?php else : ?>
+        <?php settings_errors( 'general' ); ?>
     <?php endif; ?>
     <form method="post" action="options.php">
         <?php settings_fields( 'ilungu_club_payment_settings' ); ?>
@@ -37,7 +37,7 @@ if ( ! is_string( $current_label ) || '' == $current_label ) {
             <tr>
                 <th scope="row"><label for="ilungu_club_label_square"><?php esc_html_e( 'Label', 'tpw-square-gateway' ); ?></label></th>
                 <td>
-                    <input type="text" name="ilungu_club_label_square" id="ilungu_club_label_square" value="<?php echo esc_attr( $current_label ); ?>" class="regular-text" />
+                    <input type="text" name="ilungu_club_label_square" id="ilungu_club_label_square" value="<?php echo esc_attr( $ilungu_square_current_label ); ?>" class="regular-text" />
                     <p class="description"><?php esc_html_e( 'Shown on checkout.', 'tpw-square-gateway' ); ?></p>
                 </td>
             </tr>
@@ -70,7 +70,7 @@ if ( ! is_string( $current_label ) || '' == $current_label ) {
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="ilungu_club_surcharge_square_fixed"><?php printf( esc_html__( 'Fixed (%s)', 'tpw-square-gateway' ), esc_html( $currency_symbol ) ); ?></label></th>
+                <th scope="row"><label for="ilungu_club_surcharge_square_fixed"><?php printf( esc_html__( 'Fixed (%s)', 'tpw-square-gateway' ), esc_html( $ilungu_square_currency_symbol ) ); ?></label></th>
                 <td>
                     <input type="number" name="ilungu_club_surcharge_square_fixed" id="ilungu_club_surcharge_square_fixed" step="0.01" min="0" value="<?php echo esc_attr( get_option( 'ilungu_club_surcharge_square_fixed', 0 ) ); ?>" />
                 </td>

@@ -116,23 +116,13 @@ try {
 		ilungu_square_gateway_runtime_assert( 3.26 === (float) get_option( $surcharge_option ), 'Disposable surcharge setting did not persist.' );
 
 		$integration = new iLungu_Square_Gateway_Core_Integration();
-		$config      = [
-			'activeMethods' => [ 'square' ],
-		];
-
+		// This fixture has no credentials. Test URL selection without enabling checkout.
+		// provider-boundary.php separately proves the real enqueue and dependency order.
+		$url = new ReflectionMethod( $integration, 'get_square_sdk_url' );
 		update_option( $sandbox_option, '1' );
-		$integration->enqueue_square_sdk_for_payments_page( $config, [] );
-		$scripts = wp_scripts();
-		ilungu_square_gateway_runtime_assert( isset( $scripts->registered['ilungu-square-gateway-web-payments'] ), 'Square SDK was not registered for sandbox mode.' );
-		ilungu_square_gateway_runtime_assert( 'https://sandbox.web.squarecdn.com/v1/square.js' === $scripts->registered['ilungu-square-gateway-web-payments']->src, 'Sandbox Square SDK URL is incorrect.' );
-
-		wp_dequeue_script( 'ilungu-square-gateway-web-payments' );
-		wp_deregister_script( 'ilungu-square-gateway-web-payments' );
+		ilungu_square_gateway_runtime_assert( 'https://sandbox.web.squarecdn.com/v1/square.js' === $url->invoke( $integration ), 'Sandbox Square SDK URL is incorrect.' );
 		update_option( $sandbox_option, '0' );
-		$integration->enqueue_square_sdk_for_payments_page( $config, [] );
-		$scripts = wp_scripts();
-		ilungu_square_gateway_runtime_assert( isset( $scripts->registered['ilungu-square-gateway-web-payments'] ), 'Square SDK was not registered for production mode.' );
-		ilungu_square_gateway_runtime_assert( 'https://web.squarecdn.com/v1/square.js' === $scripts->registered['ilungu-square-gateway-web-payments']->src, 'Production Square SDK URL is incorrect.' );
+		ilungu_square_gateway_runtime_assert( 'https://web.squarecdn.com/v1/square.js' === $url->invoke( $integration ), 'Production Square SDK URL is incorrect.' );
 	} finally {
 		ilungu_square_gateway_runtime_restore_option( $surcharge_option, $surcharge_snapshot );
 		ilungu_square_gateway_runtime_restore_option( $sandbox_option, $sandbox_snapshot );

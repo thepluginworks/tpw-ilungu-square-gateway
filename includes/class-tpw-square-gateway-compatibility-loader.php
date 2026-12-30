@@ -15,7 +15,8 @@ class iLungu_Square_Gateway_Compatibility_Loader {
             return 'addon' === ilungu_club_get_square_gateway_legacy_owner();
         }
 
-        return false;
+        // Club's provider-neutral interface leaves the public payment class to this add-on.
+        return method_exists( 'iLungu_Club_Payments_Manager', 'gateways' );
     }
 
     public function get_legacy_owner_strategy(): string {

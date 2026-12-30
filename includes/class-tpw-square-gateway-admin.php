@@ -21,6 +21,9 @@ class iLungu_Square_Gateway_Admin {
     public function register_hooks(): void {
         add_action( 'admin_notices', [ $this, 'maybe_render_core_notice' ] );
         add_action( 'network_admin_notices', [ $this, 'maybe_render_core_notice' ] );
+        if ( $this->core_available && method_exists( 'iLungu_Club_Payments_Manager', 'gateways' ) ) {
+            add_action( 'admin_menu', [ $this, 'register_settings_page' ] );
+        }
         add_action( 'ilungu_club/square_settings_route', [ $this, 'render_settings_route' ], 10, 1 );
     }
 
@@ -47,8 +50,17 @@ class iLungu_Square_Gateway_Admin {
         return $this->core_available;
     }
 
-    public function register_settings_placeholder(): void {
-        // Settings ownership will be implemented in a later phase.
+    public function register_settings_page(): void {
+        if ( ! function_exists( 'ilungu_club_payments_required' ) || ! ilungu_club_payments_required() ) {
+            return;
+        }
+
+        $title = __( 'Square Settings', 'tpw-square-gateway' );
+        add_submenu_page( '', $title, $title, 'manage_options', self::SQUARE_SETTINGS_PAGE_SLUG, [ $this, 'render_settings_page' ] );
+    }
+
+    public function render_settings_page(): void {
+        $this->render_settings_route( self::SQUARE_SETTINGS_PAGE_SLUG );
     }
 
     public function render_settings_route( $route_slug ): void {

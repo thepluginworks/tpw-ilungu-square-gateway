@@ -34,6 +34,7 @@ if ( ! defined( 'ILUNGU_SQUARE_GATEWAY_URL' ) ) {
     define( 'ILUNGU_SQUARE_GATEWAY_URL', plugin_dir_url( __FILE__ ) );
 }
 
+require_once ILUNGU_SQUARE_GATEWAY_PATH . 'includes/class-tpw-square-gateway-method.php';
 require_once ILUNGU_SQUARE_GATEWAY_PATH . 'includes/class-tpw-square-gateway-loader.php';
 require_once ILUNGU_SQUARE_GATEWAY_PATH . 'includes/class-tpw-square-gateway-updater.php';
 require_once ILUNGU_SQUARE_GATEWAY_PATH . 'includes/class-tpw-square-gateway-core-integration.php';
